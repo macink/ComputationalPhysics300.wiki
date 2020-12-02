@@ -350,6 +350,6 @@ basinhopping step 10: f -27.5559 trial_f -27.5559 accepted 1  lowest_f -28.4225
 
  Time Elapsed 4.556169266001234
 ```
-For N=10 it only took 4.5 seconds compared to the 28 seconds it took when we didn't use numba.
+For N=10 it only took 4.5 seconds compared to the 18 seconds it took when we didn't use numba.
 
 Let's see if we can make the code even faster by vectorization techniques.
