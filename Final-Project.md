@@ -526,6 +526,9 @@ basinhopping step 10: f -124.435 trial_f -110.376 accepted 0  lowest_f -124.435
 ```
 The average change in temperature is about 2.19. Let's try again with our adjusted temperature.
 
+I have also changed the minimize function because the method L-BFGS-B is much faster than BFGS.
+The difference is that the parameters are more difficult to find the right ones.
+
 ```
 start = timeit.default_timer()
 
@@ -534,7 +537,7 @@ pos = init_pos(N_atom)
 minimizer_3 = {'method':'L-BFGS-B'}
 result = basinhopping(total_energy, pos, 
                         minimizer_kwargs=minimizer_3, 
-                        niter=45, T=9.0,stepsize=0.5, 
+                        niter=50, T=8.5,stepsize=0.5, 
                         seed=13, disp=True)
 
 #Print out true ground state
@@ -544,3 +547,106 @@ stop = timeit.default_timer()
 print('\n Ground State:', total_energy(ground_state))
 print('\n Time Elapsed', stop - start)
 ```
+```
+warning: basinhopping: local minimization failure
+basinhopping step 0: f -114.246
+warning: basinhopping: local minimization failure
+basinhopping step 1: f -123.187 trial_f -123.187 accepted 1  lowest_f -123.187
+found new global minimum on step 1 with function value -123.187
+basinhopping step 2: f -124.247 trial_f -124.247 accepted 1  lowest_f -124.247
+found new global minimum on step 2 with function value -124.247
+basinhopping step 3: f -125.458 trial_f -125.458 accepted 1  lowest_f -125.458
+found new global minimum on step 3 with function value -125.458
+basinhopping step 4: f -122.189 trial_f -122.189 accepted 1  lowest_f -125.458
+basinhopping step 5: f -123.4 trial_f -123.4 accepted 1  lowest_f -125.458
+warning: basinhopping: local minimization failure
+basinhopping step 6: f -122.835 trial_f -122.835 accepted 1  lowest_f -125.458
+warning: basinhopping: local minimization failure
+basinhopping step 7: f -128.287 trial_f -128.287 accepted 1  lowest_f -128.287
+found new global minimum on step 7 with function value -128.287
+basinhopping step 8: f -128.287 trial_f -121.023 accepted 0  lowest_f -128.287
+warning: basinhopping: local minimization failure
+basinhopping step 9: f -128.287 trial_f -125.893 accepted 0  lowest_f -128.287
+warning: basinhopping: local minimization failure
+basinhopping step 10: f -128.287 trial_f -126.24 accepted 0  lowest_f -128.287
+basinhopping step 11: f -128.287 trial_f -124.417 accepted 0  lowest_f -128.287
+basinhopping step 12: f -128.287 trial_f -124.116 accepted 0  lowest_f -128.287
+basinhopping step 13: f -128.287 trial_f -128.287 accepted 1  lowest_f -128.287
+basinhopping step 14: f -121.74 trial_f -121.74 accepted 1  lowest_f -128.287
+warning: basinhopping: local minimization failure
+basinhopping step 15: f -124.195 trial_f -124.195 accepted 1  lowest_f -128.287
+basinhopping step 16: f -120.419 trial_f -120.419 accepted 1  lowest_f -128.287
+basinhopping step 17: f -123.547 trial_f -123.547 accepted 1  lowest_f -128.287
+basinhopping step 18: f -124.182 trial_f -124.182 accepted 1  lowest_f -128.287
+basinhopping step 19: f -124.451 trial_f -124.451 accepted 1  lowest_f -128.287
+warning: basinhopping: local minimization failure
+basinhopping step 20: f -125.452 trial_f -125.452 accepted 1  lowest_f -128.287
+warning: basinhopping: local minimization failure
+basinhopping step 21: f -126.377 trial_f -126.377 accepted 1  lowest_f -128.287
+basinhopping step 22: f -126.38 trial_f -126.38 accepted 1  lowest_f -128.287
+warning: basinhopping: local minimization failure
+basinhopping step 23: f -126.38 trial_f -122.916 accepted 0  lowest_f -128.287
+warning: basinhopping: local minimization failure
+basinhopping step 24: f -123.427 trial_f -123.427 accepted 1  lowest_f -128.287
+basinhopping step 25: f -124.096 trial_f -124.096 accepted 1  lowest_f -128.287
+warning: basinhopping: local minimization failure
+basinhopping step 26: f -123.826 trial_f -123.826 accepted 1  lowest_f -128.287
+basinhopping step 27: f -123.826 trial_f -121.856 accepted 0  lowest_f -128.287
+warning: basinhopping: local minimization failure
+basinhopping step 28: f -120.956 trial_f -120.956 accepted 1  lowest_f -128.287
+basinhopping step 29: f -124.32 trial_f -124.32 accepted 1  lowest_f -128.287
+warning: basinhopping: local minimization failure
+basinhopping step 30: f -126.316 trial_f -126.316 accepted 1  lowest_f -128.287
+basinhopping step 31: f -124.974 trial_f -124.974 accepted 1  lowest_f -128.287
+warning: basinhopping: local minimization failure
+basinhopping step 32: f -125.489 trial_f -125.489 accepted 1  lowest_f -128.287
+warning: basinhopping: local minimization failure
+basinhopping step 33: f -123.551 trial_f -123.551 accepted 1  lowest_f -128.287
+basinhopping step 34: f -123.551 trial_f -121.292 accepted 0  lowest_f -128.287
+warning: basinhopping: local minimization failure
+basinhopping step 35: f -124.24 trial_f -124.24 accepted 1  lowest_f -128.287
+basinhopping step 36: f -126.189 trial_f -126.189 accepted 1  lowest_f -128.287
+basinhopping step 37: f -126.189 trial_f -126.189 accepted 1  lowest_f -128.287
+basinhopping step 38: f -124.858 trial_f -124.858 accepted 1  lowest_f -128.287
+warning: basinhopping: local minimization failure
+basinhopping step 39: f -123.344 trial_f -123.344 accepted 1  lowest_f -128.287
+warning: basinhopping: local minimization failure
+basinhopping step 40: f -122.985 trial_f -122.985 accepted 1  lowest_f -128.287
+warning: basinhopping: local minimization failure
+basinhopping step 41: f -123.255 trial_f -123.255 accepted 1  lowest_f -128.287
+basinhopping step 42: f -123.52 trial_f -123.52 accepted 1  lowest_f -128.287
+warning: basinhopping: local minimization failure
+basinhopping step 43: f -124.847 trial_f -124.847 accepted 1  lowest_f -128.287
+warning: basinhopping: local minimization failure
+basinhopping step 44: f -124.604 trial_f -124.604 accepted 1  lowest_f -128.287
+basinhopping step 45: f -124.701 trial_f -124.701 accepted 1  lowest_f -128.287
+basinhopping step 46: f -128.097 trial_f -128.097 accepted 1  lowest_f -128.287
+basinhopping step 47: f -125.485 trial_f -125.485 accepted 1  lowest_f -128.287
+warning: basinhopping: local minimization failure
+basinhopping step 48: f -125.04 trial_f -125.04 accepted 1  lowest_f -128.287
+basinhopping step 49: f -127.378 trial_f -127.378 accepted 1  lowest_f -128.287
+adaptive stepsize: acceptance rate 0.820000 target 0.500000 new stepsize 0.555556 old stepsize 0.5
+basinhopping step 50: f -121.484 trial_f -121.484 accepted 1  lowest_f -128.287
+
+ Ground State: -128.28657056294892
+
+ Time Elapsed 95.58289121499911
+```
+Since we could not achieve the proper ground state using the typical techniques because we are dealing with so many atoms, we had to change some things and go by trial and error.
+Even though we did 50 iterations, the computation still did not take too long since we change the minimize function.
+
+We found that increasing the temperature and also decreasing the step size made larger jumps which led us to the ground state faster.
+
+### Conclusion
+
+The more atoms you are dealing with, the more difficult it is to find the ground state.
+Each different set of atoms will have their own parameters that work best to be able to find the ground state most efficiently.
+Sometimes these parameters can be found by simple algorithms and as you go up in the number of atoms, it becomes more difficult.
+
+### Step 3: Plot the energy evolution as a function of steps
+
+Now we will make an array to hold all of our energy values that basin-hopping finds.
+From this we will be able to make a plot.
+To do this, I will rerun each of our computations for N=10,20, and 30 atoms.
+The reason that I didn't do this in the beginning is because I would have to repeat several iterations of of the basin-hopping algorithm to be able to append each energy after each run.
+
