@@ -649,33 +649,5 @@ Now we will make an array to hold all of our energy values that basin-hopping fi
 From this we will be able to make a plot.
 To do this, I will rerun each of our computations for N=10,20, and 30 atoms.
 The reason that I didn't do this in the beginning is because I would have to repeat several iterations of of the basin-hopping algorithm to be able to append each energy after each run.
-```
-import matplotlib.pyplot as plt
 
-N_atom_1 = 10
-
-#Array to store energy history
-energy_hist1 = []
-
-#get random initial position
-pos_1 = init_pos(N_atom_1)
-
-#perform basin hopping method
-for i in range(N_atom_1):
-    res1 = basinhopping(total_energy, pos_1, niter=10, 
-                       T=0.8, stepsize=3.0, disp=False)
-    new1 = res1.fun
-    energy_hist1.append(new1)
-    
-ground_state_1 = get_pos_from_url(N=10)
-print('Ground State for N=10:', total_energy(ground_state_1))
-    
-#Make plot of energy evolution as a function of steps
-N10 = plt.plot(energy_hist1, label='N=10')
-plt.legend()
-plt.xlabel('steps')
-plt.ylabel('energy')
-plt.show()
-```
-```
-Ground State for N=10: -28.422531893437565
+I have left this to the page with my code because I cannot figure out how to put my output images of the plots on this wiki page.
