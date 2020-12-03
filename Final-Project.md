@@ -486,13 +486,60 @@ N_atom = 30
 pos = init_pos(N_atom)
 result = basinhopping(total_energy, pos, 
                         minimizer_kwargs=minimizer_1, 
-                        niter=20, T=2.0,stepsize=3.0, 
+                        niter=10, T=2.0,stepsize=3.0, 
                         seed=13, disp=True)
 
 #Print out true ground state
-ground_state = get_pos_from_url(N=20)
+ground_state = get_pos_from_url(N=30)
 
 stop_none = timeit.default_timer()
+print('\n Ground State:', total_energy(ground_state))
+print('\n Time Elapsed', stop - start)
+```
+```
+warning: basinhopping: local minimization failure
+basinhopping step 0: f -119.566
+warning: basinhopping: local minimization failure
+basinhopping step 1: f -119.566 trial_f -101.04 accepted 0  lowest_f -119.566
+warning: basinhopping: local minimization failure
+basinhopping step 2: f -124.225 trial_f -124.225 accepted 1  lowest_f -124.225
+found new global minimum on step 2 with function value -124.225
+warning: basinhopping: local minimization failure
+basinhopping step 3: f -124.225 trial_f -122.346 accepted 0  lowest_f -124.225
+warning: basinhopping: local minimization failure
+basinhopping step 4: f -124.225 trial_f -120.499 accepted 0  lowest_f -124.225
+warning: basinhopping: local minimization failure
+basinhopping step 5: f -122.962 trial_f -122.962 accepted 1  lowest_f -124.225
+warning: basinhopping: local minimization failure
+basinhopping step 6: f -122.962 trial_f -119.861 accepted 0  lowest_f -124.225
+basinhopping step 7: f -124.435 trial_f -124.435 accepted 1  lowest_f -124.435
+found new global minimum on step 7 with function value -124.435
+warning: basinhopping: local minimization failure
+basinhopping step 8: f -124.435 trial_f -121.109 accepted 0  lowest_f -124.435
+warning: basinhopping: local minimization failure
+basinhopping step 9: f -124.435 trial_f -123.857 accepted 0  lowest_f -124.435
+basinhopping step 10: f -124.435 trial_f -110.376 accepted 0  lowest_f -124.435
+
+ Ground State: -128.28657056294892
+
+ Time Elapsed -285.3819474739994
+```
+The average change in temperature is about 2.19. Let's try again with our adjusted temperature.
+
+```
+start = timeit.default_timer()
+
+N_atom = 30
+pos = init_pos(N_atom)
+result = basinhopping(total_energy, pos, 
+                        minimizer_kwargs=minimizer_1, 
+                        niter=10, T=2.2,stepsize=3.0, 
+                        seed=13, disp=True)
+
+#Print out true ground state
+ground_state = get_pos_from_url(N=30)
+
+stop = timeit.default_timer()
 print('\n Ground State:', total_energy(ground_state))
 print('\n Time Elapsed', stop - start)
 ```
