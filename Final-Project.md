@@ -531,9 +531,10 @@ start = timeit.default_timer()
 
 N_atom = 30
 pos = init_pos(N_atom)
+minimizer_3 = {'method':'L-BFGS-B'}
 result = basinhopping(total_energy, pos, 
-                        minimizer_kwargs=minimizer_1, 
-                        niter=10, T=2.2,stepsize=3.0, 
+                        minimizer_kwargs=minimizer_3, 
+                        niter=45, T=9.0,stepsize=0.5, 
                         seed=13, disp=True)
 
 #Print out true ground state
