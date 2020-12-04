@@ -611,5 +611,3 @@ To do this, I will rerun each of our computations for N=10,20, and 30 atoms.
 The reason that I didn't do this in the beginning is because I would have to repeat several iterations of of the basin-hopping algorithm to be able to append each energy after each run.
 
 I have left this to the page with my code because I cannot figure out how to put my output images of the plots on this wiki page.
-
-![Image Alt]file:///home/macink/Documents/Fall2020/Phys300/N=10.png
