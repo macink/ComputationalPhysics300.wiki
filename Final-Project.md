@@ -1,4 +1,4 @@
-![https://github.com/macink/ComputationalPhysics300/blob/master/Projects/Final_Project.ipynb](https://github.com/macink/ComputationalPhysics300/blob/master/Projects/Final_Project.ipynb)# Project 9, Global optimization on LJ clusters
+![https://github.com/macink/ComputationalPhysics300/raw/master/Projects/Final_Project.ipynb]# Project 9, Global optimization on LJ clusters
 
 ## Introduce the basin hopping algorithm:
 
