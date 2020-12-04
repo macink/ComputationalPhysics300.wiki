@@ -13,7 +13,7 @@ It is based off of the Monte Carlo minimization method because we are taking a l
 ### How do we do this?
 
 First, we provide a function that we want to find the global minimum of.
-In this case, we want to find the global minimum of our atomic clusters potential energy.
+In this case, we want to find the global minimum of our atomic clusters total energy.
 We will use the Lennard-Jones method to calculate the potential.
 The Lennard-Jones method calculates the potential energy between each pair of atoms.
 
