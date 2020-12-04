@@ -21,6 +21,7 @@ Then, once we have the potential, we want to find the total energy of our cluste
 This will be the function that we will perform basin-hopping on.
 We will go through the total energy function, at random points and a specified step-size.
 Each lowest point will be kept, if the next step is not lower than the previous, then it will be rejected.
+We find the local minima at each step based on our specified optimization function.
 
 Finally, we iterate this method until the ground state (global minimum) is found. There are different parameters that we can manipulate to make basin-hopping more efficient and result in less error.
 
@@ -131,7 +132,7 @@ result = basinhopping(total_energy, pos,
 ground_state = get_pos_from_url(N=10)
 
 stop = timeit.default_timer()
-print('\n Ground State:', total_energy(ground_state))
+print('\n True Ground State:', total_energy(ground_state))
 print('\n Time Elapsed', stop - start)
 ```
 ```
@@ -160,7 +161,9 @@ basinhopping step 10: f -26.5217 trial_f -26.5217 accepted 1  lowest_f -27.4797
 
 According to the documentation, the best temperature is comparable to the difference between the function minimums.
 In this case, we can see that the optimal temp would be approximately 0.8.
-Let's do it again with this new parameter:
+We will also lower the step size.
+
+Let's do it again with these new parameters:
 
 ```
 start = timeit.default_timer()
@@ -168,37 +171,40 @@ start = timeit.default_timer()
 N_atom = 10
 pos = init_pos(N_atom)
 result = basinhopping(total_energy, pos,  
-                        niter=10, T=0.7,stepsize=3.0, 
+                        niter=10, T=0.8,stepsize=2.0, 
                         seed=13, disp=True)
 
 #Print out true ground state
 ground_state = get_pos_from_url(N=10)
 
 stop = timeit.default_timer()
-print('\n Ground State:', total_energy(ground_state))
+print('\n True Ground State:', total_energy(ground_state))
 print('\n Time Elapsed', stop - start)
 ```
 ```
+basinhopping step 0: f -27.4797
 warning: basinhopping: local minimization failure
-basinhopping step 0: f -26.4429
+basinhopping step 1: f -27.4797 trial_f -27.4797 accepted 1  lowest_f -27.4797
+basinhopping step 2: f -27.4797 trial_f -27.4797 accepted 1  lowest_f -27.4797
 warning: basinhopping: local minimization failure
-basinhopping step 1: f -27.5559 trial_f -27.5559 accepted 1  lowest_f -27.5559
-found new global minimum on step 1 with function value -27.5559
+basinhopping step 3: f -26.4429 trial_f -26.4429 accepted 1  lowest_f -27.4797
 warning: basinhopping: local minimization failure
-basinhopping step 2: f -28.4225 trial_f -28.4225 accepted 1  lowest_f -28.4225
-found new global minimum on step 2 with function value -28.4225
+basinhopping step 4: f -27.4797 trial_f -27.4797 accepted 1  lowest_f -27.4797
 warning: basinhopping: local minimization failure
-basinhopping step 3: f -28.4225 trial_f -26.4165 accepted 0  lowest_f -28.4225
+basinhopping step 5: f -27.4797 trial_f -26.4165 accepted 0  lowest_f -27.4797
 warning: basinhopping: local minimization failure
-basinhopping step 4: f -28.4225 trial_f -24.1134 accepted 0  lowest_f -28.4225
+basinhopping step 6: f -27.1149 trial_f -27.1149 accepted 1  lowest_f -27.4797
+basinhopping step 7: f -27.1149 trial_f -9.10386 accepted 0  lowest_f -27.4797
 warning: basinhopping: local minimization failure
-basinhopping step 5: f -27.4797 trial_f -27.4797 accepted 1  lowest_f -28.4225
+basinhopping step 8: f -27.4468 trial_f -27.4468 accepted 1  lowest_f -27.4797
 warning: basinhopping: local minimization failure
-basinhopping step 6: f -27.5559 trial_f -27.5559 accepted 1  lowest_f -28.4225
+basinhopping step 9: f -28.4225 trial_f -28.4225 accepted 1  lowest_f -28.4225
+found new global minimum on step 9 with function value -28.4225
+basinhopping step 10: f -28.4225 trial_f -19.8215 accepted 0  lowest_f -28.4225
 
- Ground State: -28.422531893437565
+ True Ground State: -28.422531893437565
 
- Time Elapsed 18.066429968999728
+ Time Elapsed 24.23385757200049
 ```
 We can see that we were successful in finding the ground state after fewer iterations after altering the temperature.
 
@@ -212,81 +218,81 @@ https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.minimize.htm
 ```
 start = timeit.default_timer()
 
-minimizer_1 = {'method': 'BFGS'}
 N_atom = 10
 pos = init_pos(N_atom)
 result = basinhopping(total_energy, pos, 
-                        minimizer_kwargs=minimizer_1, 
-                        niter=10, T=0.8,stepsize=3.0, 
+                        minimizer_kwargs={'method': 'BFGS'}, 
+                        niter=10, T=0.8,stepsize=2.0, 
                         seed=13, disp=True)
 
 #Print out true ground state
 ground_state = get_pos_from_url(N=10)
 
 stop = timeit.default_timer()
-print('\n Ground State:', total_energy(ground_state))
+print('\n  True Ground State:', total_energy(ground_state))
 print('\n Time Elapsed', stop - start)
 ```
 ```
 basinhopping step 0: f -27.4797
+warning: basinhopping: local minimization failure
 basinhopping step 1: f -27.4797 trial_f -27.4797 accepted 1  lowest_f -27.4797
-basinhopping step 2: f -26.5217 trial_f -26.5217 accepted 1  lowest_f -27.4797
+basinhopping step 2: f -27.4797 trial_f -27.4797 accepted 1  lowest_f -27.4797
 warning: basinhopping: local minimization failure
 basinhopping step 3: f -26.4429 trial_f -26.4429 accepted 1  lowest_f -27.4797
 warning: basinhopping: local minimization failure
 basinhopping step 4: f -27.4797 trial_f -27.4797 accepted 1  lowest_f -27.4797
 warning: basinhopping: local minimization failure
-basinhopping step 5: f -27.4797 trial_f -26.4429 accepted 0  lowest_f -27.4797
-basinhopping step 6: f -27.4797 trial_f -25.4434 accepted 0  lowest_f -27.4797
+basinhopping step 5: f -27.4797 trial_f -26.4165 accepted 0  lowest_f -27.4797
 warning: basinhopping: local minimization failure
-basinhopping step 7: f -27.4797 trial_f -26.558 accepted 0  lowest_f -27.4797
-basinhopping step 8: f -28.4225 trial_f -28.4225 accepted 1  lowest_f -28.4225
-found new global minimum on step 8 with function value -28.4225
-basinhopping step 9: f -26.5217 trial_f -26.5217 accepted 1  lowest_f -28.4225
+basinhopping step 6: f -27.1149 trial_f -27.1149 accepted 1  lowest_f -27.4797
+basinhopping step 7: f -27.1149 trial_f -9.10386 accepted 0  lowest_f -27.4797
 warning: basinhopping: local minimization failure
-basinhopping step 10: f -26.4921 trial_f -26.4921 accepted 1  lowest_f -28.4225
+basinhopping step 8: f -27.4468 trial_f -27.4468 accepted 1  lowest_f -27.4797
+warning: basinhopping: local minimization failure
+basinhopping step 9: f -28.4225 trial_f -28.4225 accepted 1  lowest_f -28.4225
+found new global minimum on step 9 with function value -28.4225
+basinhopping step 10: f -28.4225 trial_f -19.8215 accepted 0  lowest_f -28.4225
 
- Ground State: -28.422531893437565
+ True Ground State: -28.422531893437565
 
- Time Elapsed 26.471116134000113
+ Time Elapsed 22.81443313100135
 ```
 We were able to find the ground state much sooner on average and faster computation time when we specified our gradient method. Let's try using the other method that was most successful from Lec. 18 homework.
 ```
 start = timeit.default_timer()
 
-minimizer_2 = {'method': 'CG'}
 N_atom = 10
 pos = init_pos(N_atom)
 result = basinhopping(total_energy, pos, 
-                        minimizer_kwargs=minimizer_2, 
-                        niter=10, T=0.8,stepsize=3.0, 
+                        minimizer_kwargs={'method': 'CG'}, 
+                        niter=10, T=0.8,stepsize=2.0, 
                         seed=13, disp=True)
 
 #Print out true ground state
 ground_state_1 = get_pos_from_url(N=10)
 
 stop = timeit.default_timer()
-print('\n Ground State:', total_energy(ground_state))
+print('\n True Ground State:', total_energy(ground_state))
 print('\n Time Elapsed', stop - start)
 ```
 ```
 basinhopping step 0: f -27.4797
-basinhopping step 1: f -27.4797 trial_f -26.4184 accepted 0  lowest_f -27.4797
-basinhopping step 2: f -27.4797 trial_f -27.4797 accepted 1  lowest_f -27.4797
-found new global minimum on step 2 with function value -27.4797
-basinhopping step 3: f -27.5559 trial_f -27.5559 accepted 1  lowest_f -27.5559
-found new global minimum on step 3 with function value -27.5559
-basinhopping step 4: f -27.5559 trial_f -25.4075 accepted 0  lowest_f -27.5559
-basinhopping step 5: f -27.5559 trial_f -26.558 accepted 0  lowest_f -27.5559
+basinhopping step 1: f -27.4797 trial_f -27.4797 accepted 1  lowest_f -27.4797
+basinhopping step 2: f -27.5559 trial_f -27.5559 accepted 1  lowest_f -27.5559
+found new global minimum on step 2 with function value -27.5559
+basinhopping step 3: f -27.5223 trial_f -27.5223 accepted 1  lowest_f -27.5559
+basinhopping step 4: f -27.5223 trial_f -26.3287 accepted 0  lowest_f -27.5559
+basinhopping step 5: f -27.5223 trial_f -26.4165 accepted 0  lowest_f -27.5559
 basinhopping step 6: f -27.5559 trial_f -27.5559 accepted 1  lowest_f -27.5559
-basinhopping step 7: f -27.5559 trial_f -26.558 accepted 0  lowest_f -27.5559
-basinhopping step 8: f -27.5559 trial_f -25.504 accepted 0  lowest_f -27.5559
-basinhopping step 9: f -27.4797 trial_f -27.4797 accepted 1  lowest_f -27.5559
-basinhopping step 10: f -27.4797 trial_f -25.504 accepted 0  lowest_f -27.5559
+found new global minimum on step 6 with function value -27.5559
+basinhopping step 7: f -27.5559 trial_f -26.5314 accepted 0  lowest_f -27.5559
+basinhopping step 8: f -27.4468 trial_f -27.4468 accepted 1  lowest_f -27.5559
+basinhopping step 9: f -27.5559 trial_f -27.5559 accepted 1  lowest_f -27.5559
+basinhopping step 10: f -27.5559 trial_f -26.3287 accepted 0  lowest_f -27.5559
 
- Ground State: -28.422531893437565
+  True Ground State: -28.422531893437565
 
- Time Elapsed 56.22692563599958
+ Time Elapsed 34.82120421000036
 ```
 The CG method is typically successful at finding the ground state however, the computational time is costs is much more.
 So we can see that best method is BFGS, so this is what we will use.
@@ -330,6 +336,7 @@ def init_pos(N, L=5):
     '''
     function to give us random starting coordinates
     '''
+    np.random.seed(13)
     return L*np.random.random_sample((N*3,))
 ```
 ```
@@ -338,15 +345,15 @@ start = timeit.default_timer()
 N_atom = 10
 pos = init_pos(N_atom)
 result = basinhopping(total_energy, pos, 
-                        minimizer_kwargs=minimizer_1, 
-                        niter=10, T=0.8,stepsize=3.0, 
+                        minimizer_kwargs={'method': 'BFGS'}, 
+                        niter=10, T=0.8,stepsize=2.0, 
                         seed=13, disp=True)
 
 #Print out true ground state
 ground_state_1 = get_pos_from_url(N=10)
 
 stop = timeit.default_timer()
-print('\n Ground State:', total_energy(ground_state))
+print('\n True Ground State:', total_energy(ground_state))
 print('\n Time Elapsed', stop - start)
 ```
 ```
@@ -389,7 +396,7 @@ start = timeit.default_timer()
 N_atom = 20
 pos = init_pos(N_atom)
 result = basinhopping(total_energy, pos, 
-                        minimizer_kwargs=minimizer_1, 
+                        minimizer_kwargs={'method': 'BFGS'}, 
                         niter=10, T=2.0,stepsize=3.0, 
                         seed=13, disp=True)
 
@@ -397,7 +404,7 @@ result = basinhopping(total_energy, pos,
 ground_state = get_pos_from_url(N=20)
 
 stop = timeit.default_timer()
-print('\n Ground State:', total_energy(ground_state))
+print('\n True Ground State:', total_energy(ground_state))
 print('\n Time Elapsed', stop - start)
 ```
 ```
@@ -428,55 +435,57 @@ basinhopping step 10: f -70.1709 trial_f -44.2459 accepted 0  lowest_f -70.1709
 
  Time Elapsed 16.236262571001134
 ```
-We can see that the difference between minimas is approximately 3.1. Let's see if we can get the minima by changing the temperature.
+We can see that the difference between minimas is approximately 3.1. Let's see if we can get the minima by changing the temperature, step size and iterations.
 ```
 start = timeit.default_timer()
 
 N_atom = 20
 pos = init_pos(N_atom)
 result = basinhopping(total_energy, pos, 
-                        minimizer_kwargs=minimizer_1, 
-                        niter=10, T=3.1,stepsize=3.0, 
+                        minimizer_kwargs={'method': 'L-BFGS-B'}, 
+                        niter=15, T=3.5,stepsize=0.5, 
                         seed=13, disp=True)
 
 #Print out true ground state
 ground_state = get_pos_from_url(N=20)
 
 stop = timeit.default_timer()
-print('\n Ground State:', total_energy(ground_state))
+print('\n True Ground State:', total_energy(ground_state))
 print('\n Time Elapsed', stop - start)
 ```
 ```
 warning: basinhopping: local minimization failure
-basinhopping step 0: f -72.5741
-warning: basinhopping: local minimization failure
-basinhopping step 1: f -72.7365 trial_f -72.7365 accepted 1  lowest_f -72.7365
-found new global minimum on step 1 with function value -72.7365
-warning: basinhopping: local minimization failure
-basinhopping step 2: f -75.3347 trial_f -75.3347 accepted 1  lowest_f -75.3347
-found new global minimum on step 2 with function value -75.3347
-warning: basinhopping: local minimization failure
-basinhopping step 3: f -75.3347 trial_f -71.6365 accepted 0  lowest_f -75.3347
-warning: basinhopping: local minimization failure
-basinhopping step 4: f -77.177 trial_f -77.177 accepted 1  lowest_f -77.177
-found new global minimum on step 4 with function value -77.177
-warning: basinhopping: local minimization failure
-basinhopping step 5: f -77.177 trial_f -72.6487 accepted 0  lowest_f -77.177
-warning: basinhopping: local minimization failure
-basinhopping step 6: f -77.177 trial_f -72.0015 accepted 0  lowest_f -77.177
-basinhopping step 7: f -77.177 trial_f -72.1586 accepted 0  lowest_f -77.177
-warning: basinhopping: local minimization failure
-basinhopping step 8: f -77.177 trial_f -77.177 accepted 1  lowest_f -77.177
-warning: basinhopping: local minimization failure
-basinhopping step 9: f -77.177 trial_f -72.486 accepted 0  lowest_f -77.177
-warning: basinhopping: local minimization failure
-basinhopping step 10: f -77.177 trial_f -62.9195 accepted 0  lowest_f -77.177
+basinhopping step 0: f -70.5796
+basinhopping step 1: f -70.5796 trial_f -70.5796 accepted 1  lowest_f -70.5796
+found new global minimum on step 1 with function value -70.5796
+basinhopping step 2: f -72.1744 trial_f -72.1744 accepted 1  lowest_f -72.1744
+found new global minimum on step 2 with function value -72.1744
+basinhopping step 3: f -72.9415 trial_f -72.9415 accepted 1  lowest_f -72.9415
+found new global minimum on step 3 with function value -72.9415
+basinhopping step 4: f -74.5624 trial_f -74.5624 accepted 1  lowest_f -74.5624
+found new global minimum on step 4 with function value -74.5624
+basinhopping step 5: f -72.7228 trial_f -72.7228 accepted 1  lowest_f -74.5624
+basinhopping step 6: f -72.405 trial_f -72.405 accepted 1  lowest_f -74.5624
+basinhopping step 7: f -72.5478 trial_f -72.5478 accepted 1  lowest_f -74.5624
+basinhopping step 8: f -75.6384 trial_f -75.6384 accepted 1  lowest_f -75.6384
+found new global minimum on step 8 with function value -75.6384
+basinhopping step 9: f -75.2294 trial_f -75.2294 accepted 1  lowest_f -75.6384
+basinhopping step 10: f -76.2101 trial_f -76.2101 accepted 1  lowest_f -76.2101
+found new global minimum on step 10 with function value -76.2101
+basinhopping step 11: f -77.177 trial_f -77.177 accepted 1  lowest_f -77.177
+found new global minimum on step 11 with function value -77.177
+basinhopping step 12: f -72.9811 trial_f -72.9811 accepted 1  lowest_f -77.177
+basinhopping step 13: f -74.836 trial_f -74.836 accepted 1  lowest_f -77.177
+basinhopping step 14: f -74.836 trial_f -74.7325 accepted 0  lowest_f -77.177
+basinhopping step 15: f -74.836 trial_f -71.8501 accepted 0  lowest_f -77.177
 
- Ground State: -77.17704248805858
+ True Ground State: -77.17704248805858
 
- Time Elapsed 17.13418219199957
+ Time Elapsed 7.315159026000401
 ```
-We can see that we were able to successfully find the ground state by finding the proper temperature.
+We can see that we were able to successfully find the ground state by altering the parameters.
+When we move on to higher number of atoms, the L-BFGS-B method seems to work better for finding the local minima.
+When we use this minimizer method, we have to increase the temperature more than usual and decrease the step size more as well.
 
 ### For N=30 atoms
 
@@ -487,163 +496,112 @@ start = timeit.default_timer()
 N_atom = 30
 pos = init_pos(N_atom)
 result = basinhopping(total_energy, pos, 
-                        minimizer_kwargs=minimizer_1, 
+                        minimizer_kwargs={'method':'BFGS'}, 
                         niter=10, T=2.0,stepsize=3.0, 
                         seed=13, disp=True)
 
 #Print out true ground state
 ground_state = get_pos_from_url(N=30)
 
-stop_none = timeit.default_timer()
-print('\n Ground State:', total_energy(ground_state))
+stop = timeit.default_timer()
+print('\n True Ground State:', total_energy(ground_state))
 print('\n Time Elapsed', stop - start)
 ```
 ```
+basinhopping step 0: f -108.446
+basinhopping step 1: f -110.866 trial_f -110.866 accepted 1  lowest_f -110.866
+found new global minimum on step 1 with function value -110.866
 warning: basinhopping: local minimization failure
-basinhopping step 0: f -119.566
+basinhopping step 2: f -110.741 trial_f -110.741 accepted 1  lowest_f -110.866
 warning: basinhopping: local minimization failure
-basinhopping step 1: f -119.566 trial_f -101.04 accepted 0  lowest_f -119.566
+basinhopping step 3: f -110.741 trial_f -108.102 accepted 0  lowest_f -110.866
+basinhopping step 4: f -110.741 trial_f -99.7211 accepted 0  lowest_f -110.866
 warning: basinhopping: local minimization failure
-basinhopping step 2: f -124.225 trial_f -124.225 accepted 1  lowest_f -124.225
-found new global minimum on step 2 with function value -124.225
+basinhopping step 5: f -110.741 trial_f -80.8204 accepted 0  lowest_f -110.866
 warning: basinhopping: local minimization failure
-basinhopping step 3: f -124.225 trial_f -122.346 accepted 0  lowest_f -124.225
+basinhopping step 6: f -110.741 trial_f -107.124 accepted 0  lowest_f -110.866
 warning: basinhopping: local minimization failure
-basinhopping step 4: f -124.225 trial_f -120.499 accepted 0  lowest_f -124.225
+basinhopping step 7: f -110.741 trial_f -94.1895 accepted 0  lowest_f -110.866
 warning: basinhopping: local minimization failure
-basinhopping step 5: f -122.962 trial_f -122.962 accepted 1  lowest_f -124.225
+basinhopping step 8: f -110.741 trial_f -89.0542 accepted 0  lowest_f -110.866
 warning: basinhopping: local minimization failure
-basinhopping step 6: f -122.962 trial_f -119.861 accepted 0  lowest_f -124.225
-basinhopping step 7: f -124.435 trial_f -124.435 accepted 1  lowest_f -124.435
-found new global minimum on step 7 with function value -124.435
+basinhopping step 9: f -110.741 trial_f -102.306 accepted 0  lowest_f -110.866
 warning: basinhopping: local minimization failure
-basinhopping step 8: f -124.435 trial_f -121.109 accepted 0  lowest_f -124.435
-warning: basinhopping: local minimization failure
-basinhopping step 9: f -124.435 trial_f -123.857 accepted 0  lowest_f -124.435
-basinhopping step 10: f -124.435 trial_f -110.376 accepted 0  lowest_f -124.435
+basinhopping step 10: f -110.741 trial_f -107.375 accepted 0  lowest_f -110.866
 
- Ground State: -128.28657056294892
+ True Ground State: -128.28657056294892
 
- Time Elapsed -285.3819474739994
+ Time Elapsed 120.85548271399966
 ```
-The average change in temperature is about 2.19. Let's try again with our adjusted temperature.
-
-I have also changed the minimize function because the method L-BFGS-B is much faster than BFGS.
-The difference is that the parameters are more difficult to find the right ones.
-
+The average change in temperature is about 2.9.
+We can see that using the BFGS method is slow due to the amont of atoms that we have.
+Changing to the L-BFGS-B method will speed things up.
+So, we will also have to increase the temperature more than the average change and decrease the step size.
 ```
 start = timeit.default_timer()
 
 N_atom = 30
 pos = init_pos(N_atom)
-minimizer_3 = {'method':'L-BFGS-B'}
 result = basinhopping(total_energy, pos, 
-                        minimizer_kwargs=minimizer_3, 
-                        niter=50, T=8.5,stepsize=0.5, 
+                        minimizer_kwargs={'method':'L-BFGS-B'}, 
+                        niter=15, T=18.5,stepsize=0.6, 
                         seed=13, disp=True)
 
 #Print out true ground state
 ground_state = get_pos_from_url(N=30)
 
 stop = timeit.default_timer()
-print('\n Ground State:', total_energy(ground_state))
+print('\n True Ground State:', total_energy(ground_state))
 print('\n Time Elapsed', stop - start)
 ```
 ```
 warning: basinhopping: local minimization failure
-basinhopping step 0: f -114.246
+basinhopping step 0: f -105.151
 warning: basinhopping: local minimization failure
-basinhopping step 1: f -123.187 trial_f -123.187 accepted 1  lowest_f -123.187
-found new global minimum on step 1 with function value -123.187
-basinhopping step 2: f -124.247 trial_f -124.247 accepted 1  lowest_f -124.247
-found new global minimum on step 2 with function value -124.247
-basinhopping step 3: f -125.458 trial_f -125.458 accepted 1  lowest_f -125.458
-found new global minimum on step 3 with function value -125.458
-basinhopping step 4: f -122.189 trial_f -122.189 accepted 1  lowest_f -125.458
-basinhopping step 5: f -123.4 trial_f -123.4 accepted 1  lowest_f -125.458
+basinhopping step 1: f -108.931 trial_f -108.931 accepted 1  lowest_f -108.931
+found new global minimum on step 1 with function value -108.931
 warning: basinhopping: local minimization failure
-basinhopping step 6: f -122.835 trial_f -122.835 accepted 1  lowest_f -125.458
+basinhopping step 2: f -109.42 trial_f -109.42 accepted 1  lowest_f -109.42
+found new global minimum on step 2 with function value -109.42
 warning: basinhopping: local minimization failure
-basinhopping step 7: f -128.287 trial_f -128.287 accepted 1  lowest_f -128.287
-found new global minimum on step 7 with function value -128.287
-basinhopping step 8: f -128.287 trial_f -121.023 accepted 0  lowest_f -128.287
+basinhopping step 3: f -105.714 trial_f -105.714 accepted 1  lowest_f -109.42
 warning: basinhopping: local minimization failure
-basinhopping step 9: f -128.287 trial_f -125.893 accepted 0  lowest_f -128.287
+basinhopping step 4: f -111.347 trial_f -111.347 accepted 1  lowest_f -111.347
+found new global minimum on step 4 with function value -111.347
 warning: basinhopping: local minimization failure
-basinhopping step 10: f -128.287 trial_f -126.24 accepted 0  lowest_f -128.287
-basinhopping step 11: f -128.287 trial_f -124.417 accepted 0  lowest_f -128.287
-basinhopping step 12: f -128.287 trial_f -124.116 accepted 0  lowest_f -128.287
-basinhopping step 13: f -128.287 trial_f -128.287 accepted 1  lowest_f -128.287
-basinhopping step 14: f -121.74 trial_f -121.74 accepted 1  lowest_f -128.287
+basinhopping step 5: f -125.789 trial_f -125.789 accepted 1  lowest_f -125.789
+found new global minimum on step 5 with function value -125.789
+basinhopping step 6: f -125.483 trial_f -125.483 accepted 1  lowest_f -125.789
 warning: basinhopping: local minimization failure
-basinhopping step 15: f -124.195 trial_f -124.195 accepted 1  lowest_f -128.287
-basinhopping step 16: f -120.419 trial_f -120.419 accepted 1  lowest_f -128.287
-basinhopping step 17: f -123.547 trial_f -123.547 accepted 1  lowest_f -128.287
-basinhopping step 18: f -124.182 trial_f -124.182 accepted 1  lowest_f -128.287
-basinhopping step 19: f -124.451 trial_f -124.451 accepted 1  lowest_f -128.287
+basinhopping step 7: f -126.013 trial_f -126.013 accepted 1  lowest_f -126.013
+found new global minimum on step 7 with function value -126.013
+basinhopping step 8: f -126.688 trial_f -126.688 accepted 1  lowest_f -126.688
+found new global minimum on step 8 with function value -126.688
 warning: basinhopping: local minimization failure
-basinhopping step 20: f -125.452 trial_f -125.452 accepted 1  lowest_f -128.287
+basinhopping step 9: f -128.287 trial_f -128.287 accepted 1  lowest_f -128.287
+found new global minimum on step 9 with function value -128.287
 warning: basinhopping: local minimization failure
-basinhopping step 21: f -126.377 trial_f -126.377 accepted 1  lowest_f -128.287
-basinhopping step 22: f -126.38 trial_f -126.38 accepted 1  lowest_f -128.287
+basinhopping step 10: f -125.122 trial_f -125.122 accepted 1  lowest_f -128.287
+basinhopping step 11: f -124.433 trial_f -124.433 accepted 1  lowest_f -128.287
+basinhopping step 12: f -124.433 trial_f -122.006 accepted 0  lowest_f -128.287
 warning: basinhopping: local minimization failure
-basinhopping step 23: f -126.38 trial_f -122.916 accepted 0  lowest_f -128.287
+basinhopping step 13: f -123.795 trial_f -123.795 accepted 1  lowest_f -128.287
 warning: basinhopping: local minimization failure
-basinhopping step 24: f -123.427 trial_f -123.427 accepted 1  lowest_f -128.287
-basinhopping step 25: f -124.096 trial_f -124.096 accepted 1  lowest_f -128.287
-warning: basinhopping: local minimization failure
-basinhopping step 26: f -123.826 trial_f -123.826 accepted 1  lowest_f -128.287
-basinhopping step 27: f -123.826 trial_f -121.856 accepted 0  lowest_f -128.287
-warning: basinhopping: local minimization failure
-basinhopping step 28: f -120.956 trial_f -120.956 accepted 1  lowest_f -128.287
-basinhopping step 29: f -124.32 trial_f -124.32 accepted 1  lowest_f -128.287
-warning: basinhopping: local minimization failure
-basinhopping step 30: f -126.316 trial_f -126.316 accepted 1  lowest_f -128.287
-basinhopping step 31: f -124.974 trial_f -124.974 accepted 1  lowest_f -128.287
-warning: basinhopping: local minimization failure
-basinhopping step 32: f -125.489 trial_f -125.489 accepted 1  lowest_f -128.287
-warning: basinhopping: local minimization failure
-basinhopping step 33: f -123.551 trial_f -123.551 accepted 1  lowest_f -128.287
-basinhopping step 34: f -123.551 trial_f -121.292 accepted 0  lowest_f -128.287
-warning: basinhopping: local minimization failure
-basinhopping step 35: f -124.24 trial_f -124.24 accepted 1  lowest_f -128.287
-basinhopping step 36: f -126.189 trial_f -126.189 accepted 1  lowest_f -128.287
-basinhopping step 37: f -126.189 trial_f -126.189 accepted 1  lowest_f -128.287
-basinhopping step 38: f -124.858 trial_f -124.858 accepted 1  lowest_f -128.287
-warning: basinhopping: local minimization failure
-basinhopping step 39: f -123.344 trial_f -123.344 accepted 1  lowest_f -128.287
-warning: basinhopping: local minimization failure
-basinhopping step 40: f -122.985 trial_f -122.985 accepted 1  lowest_f -128.287
-warning: basinhopping: local minimization failure
-basinhopping step 41: f -123.255 trial_f -123.255 accepted 1  lowest_f -128.287
-basinhopping step 42: f -123.52 trial_f -123.52 accepted 1  lowest_f -128.287
-warning: basinhopping: local minimization failure
-basinhopping step 43: f -124.847 trial_f -124.847 accepted 1  lowest_f -128.287
-warning: basinhopping: local minimization failure
-basinhopping step 44: f -124.604 trial_f -124.604 accepted 1  lowest_f -128.287
-basinhopping step 45: f -124.701 trial_f -124.701 accepted 1  lowest_f -128.287
-basinhopping step 46: f -128.097 trial_f -128.097 accepted 1  lowest_f -128.287
-basinhopping step 47: f -125.485 trial_f -125.485 accepted 1  lowest_f -128.287
-warning: basinhopping: local minimization failure
-basinhopping step 48: f -125.04 trial_f -125.04 accepted 1  lowest_f -128.287
-basinhopping step 49: f -127.378 trial_f -127.378 accepted 1  lowest_f -128.287
-adaptive stepsize: acceptance rate 0.820000 target 0.500000 new stepsize 0.555556 old stepsize 0.5
-basinhopping step 50: f -121.484 trial_f -121.484 accepted 1  lowest_f -128.287
+basinhopping step 14: f -124.684 trial_f -124.684 accepted 1  lowest_f -128.287
+basinhopping step 15: f -126.774 trial_f -126.774 accepted 1  lowest_f -128.287
 
- Ground State: -128.28657056294892
+ True Ground State: -128.28657056294892
 
- Time Elapsed 95.58289121499911
+ Time Elapsed 35.06388747299934
 ```
-Since we could not achieve the proper ground state using the typical techniques because we are dealing with so many atoms, we had to change some things and go by trial and error.
-Even though we did 50 iterations, the computation still did not take too long since we change the minimize function.
-
 We found that increasing the temperature and also decreasing the step size made larger jumps which led us to the ground state faster.
+We were able to successfully find the ground state quickly and with few iterations even though we have a large number of atoms.
 
 ### Conclusion
 
 The more atoms you are dealing with, the more difficult it is to find the ground state.
 Each different set of atoms will have their own parameters that work best to be able to find the ground state most efficiently.
-Sometimes these parameters can be found by simple algorithms and as you go up in the number of atoms, it becomes more difficult.
+Sometimes these parameters can be found by simple algorithms but as you go up in the number of atoms, it becomes more difficult and you have to resort to trial-and-error methods.
 
 ### Step 3: Plot the energy evolution as a function of steps
 
