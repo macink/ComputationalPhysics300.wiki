@@ -10,6 +10,8 @@ Each iteration performed will produce random coordinates and then the program wi
 
 It is based off of the Monte Carlo minimization method because we are taking a lot of random points and checking each point to see if it is less than the previous point.
 
+### How do we do this?
+
 First, we provide a function that we want to find the global minimum of.
 In this case, we want to find the global minimum of our atomic clusters potential energy.
 We will use the Lennard-Jones method to calculate the potential.
@@ -20,7 +22,7 @@ This will be the function that we will perform basin-hopping on.
 We will go through the total energy function, at random points and a specified step-size.
 Each lowest point will be kept, if the next step is not lower than the previous, then it will be rejected.
 
-Finally, we iterate this method until the ground state (global minimum) is found. There are different parameter that we can manipulate to make basin-hopping more efficient and result in less error.
+Finally, we iterate this method until the ground state (global minimum) is found. There are different parameters that we can manipulate to make basin-hopping more efficient and result in less error.
 
 ### Step 1: Write functions
 
